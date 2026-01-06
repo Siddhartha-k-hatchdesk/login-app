@@ -1,0 +1,138 @@
+/* .container {
+  height: 100vh;
+}
+
+.user-profile {
+  text-align: center;
+  padding: 20px;
+}
+
+
+.user-profile h4 {
+  margin: 5px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.user-profile p {
+  margin: 0;
+  font-size: 13px;
+  color: #777;
+}
+
+mat-nav-list a,
+mat-nav-list button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+mat-toolbar {
+  display: flex;
+  align-items: center;
+}
+
+.title {
+  margin-left: 12px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.main-content {
+  padding: 20px;
+}
+
+.logout-btn {
+  width: 100%;
+  color: #d32f2f;
+}
+
+.role-item {
+  display: flex !important;
+  align-items: center;
+}
+
+.role-name {
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+:host ::ng-deep .mat-mdc-list-item {
+  height: 48px;
+}
+
+:host ::ng-deep .mat-mdc-list-item-content {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px;
+}
+
+:host ::ng-deep .mat-mdc-list-item-icon {
+  margin: 0 !important;
+}
+
+:host ::ng-deep .mat-mdc-list-item-text {
+  line-height: normal !important;
+}
+
+:host ::ng-deep .mat-mdc-list-item-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.active-link {
+  background-color: rgba(25, 118, 210, 0.12);
+  color: #1976d2;
+}
+
+.active-link mat-icon {
+  color: #1976d2;
+}
+
+
+ */
+
+ mat-toolbar{
+      position: relative;
+      z-index: 5;
+    }
+    .content{
+      padding:24px;
+    } 
+    mat-sidenav-container{
+      height: calc(100vh - 64px);
+    }
+    
+    .welcome-text {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.active-link {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #3f51b5;
+}
+
+mat-icon {
+  margin-right: 12px;
+}
+.spacer {
+  flex: 1 1 auto;
+}
+.content {
+  background-color: #f5f7fb;
+  min-height: calc(100vh - 50px);
+}
+mat-toolbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+
+ 

@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+
+<div class="page-content">
+
+  <h3 class="general-info-heading">Start hiring</h3>
+  <p class="general-info-text">Fill out the simple form below and get access to the viable pool of top tech talent!</p>
+  <div class="card-container">
+
+    <!-- NAME CARD -->
+    <mat-card class="info-card">
+      <label class="card-label">Name and surename</label>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <!-- <mat-label>Name and surname</mat-label> -->
+        <input matInput placeholder="Please fill Name and Surname." [(ngModel)]="model.name">
+      </mat-form-field>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <label class="card-label">Job title</label>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <!-- <mat-label>Experience</mat-label> -->
+        <input matInput placeholder="job title" [(ngModel)]="model.jobTitle">
+      </mat-form-field>
+    </mat-card>
+    <mat-card class="info-card">
+      <label class="card-label">Company Name</label>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <!-- <mat-label>Experience</mat-label> -->
+        <input matInput placeholder="e.g. ABC Ltd." [(ngModel)]="model.companyName">
+      </mat-form-field>
+    </mat-card>
+
+    <!-- WORK EXPERIENCE CARD -->
+    <mat-card class="info-card">
+      <label class="card-label">Work Experience</label>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <!-- <mat-label>Experience</mat-label> -->
+        <input matInput placeholder="e.g. 3 years, Frontend Developer" [(ngModel)]="model.experience">
+      </mat-form-field>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <label class="card-label">Main office Location</label>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <!-- <mat-label>Experience</mat-label> -->
+        <input matInput placeholder="e.g. City, Country" [(ngModel)]="model.location">
+      </mat-form-field>
+    </mat-card>
+
+    <!-- TERMS & CONDITIONS -->
+    <div class="terms-container">
+      <mat-checkbox [(ngModel)]="model.acceptTerms">
+        Please check <b>Terms & Conditions</b>
+      </mat-checkbox>
+    </div>
+
+    <!-- SUBMIT BUTTON -->
+   <button
+  mat-raised-button
+  color="primary"
+  class="submit-btn"
+  (click)="completeProfile()">
+  Complete your profile
+</button>
+
+
+  </div>
+
+</div>

@@ -1,0 +1,47 @@
+ 
+
+     <button mat-raised-button color="primary"
+        *ngIf="isAdmin"
+        (click)="openAddRole()">
+  Add Role
+</button>
+
+      <div *ngIf="isAdmin" class="admin-section">
+  <h3>Roles List</h3>
+
+ <mat-card *ngIf="roles.length > 0; else noRoles">
+  <mat-list>
+
+   <mat-list-item *ngFor="let role of roles" class="role-item">
+
+  <mat-icon matListIcon>security</mat-icon>
+
+  <span class="role-name">
+    {{ role.name }}
+  </span>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button
+          color="primary"
+          (click)="openEditRole(role)">
+    <mat-icon>edit</mat-icon>
+  </button>
+
+  <button mat-icon-button
+          color="warn"
+          *ngIf="role.name !== 'Admin'"
+          (click)="deleteRole(role)">
+    <mat-icon>delete</mat-icon>
+  </button>
+
+</mat-list-item>
+
+  </mat-list>
+</mat-card>
+
+
+  <ng-template #noRoles>
+    <p>No roles found.</p>
+  </ng-template>
+</div>

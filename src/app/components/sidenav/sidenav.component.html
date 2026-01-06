@@ -1,0 +1,26 @@
+<div class="sidenav-header"  *ngIf="user">
+    <img [width]="profilePicSize()" [height]="profilePicSize()" [src]="user.profilePicture ? user.profilePicture : 'assets/profileimage.jpg'"  alt=""/>
+    <div class="header-text" [class.hide-header-text]="sideNavCollapsed()">
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.email }}</p>
+    </div>
+</div>
+<mat-nav-list>
+
+ <ng-container *ngFor="let item of menuItems()">
+    
+    <a
+      mat-list-item
+      *ngIf="!item.adminOnly || isAdmin"
+      [routerLink]="item.route"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{
+        exact: item.route === '/dashboard' ? false : true
+      }"
+    >
+      <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+      <span *ngIf="!sideNavCollapsed()">{{ item.label }}</span>
+    </a>
+
+  </ng-container>
+</mat-nav-list>

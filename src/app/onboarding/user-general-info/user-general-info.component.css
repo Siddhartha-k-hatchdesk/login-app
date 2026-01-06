@@ -1,0 +1,63 @@
+.general-info-heading {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.general-info-text {
+  text-align: center;
+  margin-top: 45px;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+/* Page padding */
+.page-content {
+  padding: 24px;
+}
+
+/* Cards wrapper */
+.card-container {
+  display: flex;
+  flex-direction: column;   /* 🔥 vertical */
+  align-items: center;      /* 🔥 center */
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* Card style */
+.info-card {
+  width: 340px;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+/* Label above field */
+.card-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Full width input */
+.full-width {
+  width: 100%;
+}
+
+/* Terms checkbox */
+.terms-container {
+  width: 360px;
+  margin-top: 10px;
+}
+
+/* Submit button */
+.submit-btn {
+  width: 360px;
+  height: 48px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}

@@ -1,0 +1,126 @@
+
+
+<!-- <div class="login-container">
+  <mat-card class="login-card">
+
+    <h2 class="title">Create your account</h2>
+
+    <form>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput placeholder="Enter your name"
+               [(ngModel)]="model.name" name="name" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email Address</mat-label>
+        <input matInput type="email" placeholder="Enter your email"
+               [(ngModel)]="model.email" name="email" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" placeholder="Enter your password"
+               [(ngModel)]="model.password" name="password" required />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="signin-btn"
+              style="width:100%" (click)="register()">
+        Register
+      </button>
+    </form>
+
+    <div class="footer-text">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </div>
+
+    <div class="footer-link">
+      <a href="#">Terms & Conditions</a>
+    </div>
+
+  </mat-card>
+</div> -->
+
+<div class="login-container">
+  <mat-card class="login-card">
+
+    <p class="signup-title">Please provide the following details.</p>
+
+    <!-- EMAIL -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email Address</mat-label>
+      <input matInput
+             type="email"
+             [(ngModel)]="email"
+             [disabled]="otpVerified">
+    </mat-form-field>
+
+    <button mat-raised-button
+            color="primary"
+            style="width:100%"
+            *ngIf="!otpSent"
+            (click)="sendOtp()">
+      Send Verification Code
+    </button>
+
+    <!-- OTP SECTION -->
+    <div *ngIf="otpSent && !otpVerified" class="otp-section">
+
+      <p class="otp-text">Enter 5-digit OTP</p>
+
+      <ng-otp-input
+        [config]="otpConfig"
+        (onInputChange)="onOtpChange($event)">
+      </ng-otp-input>
+
+      <button mat-raised-button
+              color="accent"
+              style="width:100%; margin-top:16px"
+              (click)="verifyOtp()">
+        Verify OTP
+      </button>
+
+       <!-- 🔁 RESEND OTP -->
+  <button mat-button
+          color="primary"
+          style="margin-top:8px"
+          (click)="resendOtp()"
+          [disabled]="resendDisabled">
+    Resend OTP
+    <span *ngIf="resendDisabled">
+      ({{ resendCooldown }}s)
+    </span>
+  </button>
+    </div>
+
+    <!-- PASSWORD SECTION -->
+    <div *ngIf="otpVerified" class="password-section">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>New Password</mat-label>
+        <input matInput type="password" [(ngModel)]="password">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Confirm Password</mat-label>
+        <input matInput type="password" [(ngModel)]="confirmPassword">
+         <mat-error *ngIf="confirmPassword && password !== confirmPassword">
+    Passwords do not match
+  </mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button
+        color="primary" class="sign-up"
+        (click)="submitPassword()"
+        [disabled]="!password || !confirmPassword || password !== confirmPassword">
+  Submit
+</button>
+
+
+    </div>
+<div class="footer-text">
+      I have an account? <a routerLink="/login">Sign in now</a>
+    </div>
+  </mat-card>
+  
+</div>

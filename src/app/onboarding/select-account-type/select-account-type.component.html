@@ -1,0 +1,59 @@
+<!-- TOP TOOLBAR -->
+<mat-toolbar class="app-toolbar mat-mdc-elevation-z3">
+  <button mat-icon-button>
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button (click)="logout()" matTooltip="Logout">
+    <mat-icon>power_settings_new</mat-icon>
+  </button>
+</mat-toolbar>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+  <h3 class="account-type-heading">Welcome to Job Portal</h3>
+  <p class="account-type-text">
+    Select the type of profile you want to create
+  </p>
+
+  <div class="account-type-container">
+
+    <!-- USER CARD -->
+    <mat-card class="account-card">
+      <div class="icon-circle">
+        <mat-icon>rocket_launch</mat-icon>
+      </div>
+
+      <h4>User</h4>
+      <p>
+        Get interview invitations for jobs that fit your skills and preferences
+      </p>
+
+      <button mat-raised-button color="primary"
+              (click)="selectRole('USER')">
+        Get started
+      </button>
+    </mat-card>
+
+    <!-- MANAGER CARD -->
+    <mat-card class="account-card">
+      <div class="icon-circle">
+        <mat-icon>business</mat-icon>
+      </div>
+
+      <h4>Manager</h4>
+      <p>
+        Post your job openings and reach only job-relevant candidates
+      </p>
+
+      <button mat-raised-button color="primary"
+              (click)="selectRole('MANAGER')">
+        Get started
+      </button>
+    </mat-card>
+
+  </div>
+</div>

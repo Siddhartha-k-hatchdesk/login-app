@@ -1,0 +1,76 @@
+.account-type-heading {
+    text-align: center;
+    margin-top: 45px;
+    font-size: 32px;
+    color: black;
+}
+.account-type-text{
+    text-align: center;
+    margin-top: 8px;
+    font-size: 18px;
+    color: black;
+}
+/* Container */
+.account-type-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+/* Card */
+.account-card {
+  width: 320px;
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Icon circle */
+.icon-circle {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle mat-icon {
+  font-size: 32px;
+  color: #3f51b5;
+}
+
+/* Card text */
+.account-card h4 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.account-card p {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Button */
+.account-card button {
+  padding: 10px 24px;
+  border-radius: 8px;
+}
+.spacer {
+  flex: 1 1 auto;
+}
+.content {
+  background-color: #f5f7fb;
+  min-height: calc(100vh - 50px);
+}
+mat-toolbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}

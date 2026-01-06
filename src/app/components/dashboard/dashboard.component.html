@@ -1,0 +1,96 @@
+<!-- <mat-sidenav-container class="container">
+
+  <mat-sidenav #sidenav mode="side" opened>
+
+   
+<div  class="user-profile" *ngIf="user">
+  <img  [src]="user.profilePicture ? user.profilePicture : 'assets/profileimage.jpg'" >
+  <h4>{{ user.name }}</h4>
+  <p>{{ user.email }}</p>
+</div>
+    <mat-divider></mat-divider>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link"
+   [routerLinkActiveOptions]="{ exact: true }">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+
+      <a mat-list-item routerLink="/profile"  routerLinkActive="active-link">
+        <mat-icon>person</mat-icon> <span>Profile</span>
+      </a>
+
+      <a mat-list-item routerLink="/settings"  routerLinkActive="active-link">
+        <mat-icon>settings</mat-icon> <span>Settings</span>
+      </a>
+      <a mat-list-item routerLink="/dashboard/role"  routerLinkActive="active-link" *ngIf="isAdmin" >
+        <mat-icon>lock</mat-icon> <span>Manage Role</span>
+      </a>
+
+      <button mat-list-item class="logout-btn" (click)="logout()">
+        <mat-icon>logout</mat-icon> <span>Logout</span>
+      </button>
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="title">Dashboard</span>
+    </mat-toolbar>
+
+    <div class="main-content">
+     <h2>{{ welcomeText }}</h2>
+      <p *ngIf="!isAdmin">This is your panel!</p>
+
+      <router-outlet></router-outlet>
+    
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
+ -->
+
+  <mat-toolbar class="mat-mdc-elevation-z3">
+    <button mat-icon-button (click)="collapsed.set(!collapsed())">
+      <mat-icon>menu</mat-icon>
+      </button>
+       <!-- Spacer -->
+  <span class="spacer"></span>
+
+  <!-- Right: Logout icon -->
+  <button mat-icon-button (click)="logout()" matTooltip="Logout">
+    <mat-icon>power_settings_new</mat-icon>
+  </button>
+  </mat-toolbar>
+  <mat-sidenav-container>
+    <mat-sidenav opened mode="side" [style.width]="sidenavWidth()"> 
+      <app-sidenav [collapsed]="collapsed()"/>
+    </mat-sidenav>
+    <mat-sidenav-content class="content" [style.margin-left]="sidenavWidth()">
+       <h2 class="welcome-text" *ngIf="isDashboardHome">{{ welcomeText }}</h2>
+
+       <!-- USER -->
+<p *ngIf="isUser">
+  This is your user dashboard. You can manage your profile and activities.
+</p>
+
+<!-- MANAGER -->
+<p *ngIf="isManager">
+  This is your manager dashboard. You can manage teams and review reports.
+</p>
+
+<!-- ADMIN -->
+<p *ngIf="isAdmin">
+  This is the admin dashboard. You can manage users, roles and system settings.
+</p>
+        <router-outlet></router-outlet>  
+        </mat-sidenav-content>
+  </mat-sidenav-container>
+  <!-- <h2>{{ welcomeText }}</h2> -->

@@ -1,0 +1,136 @@
+/* 
+mat-toolbar{
+      position: relative;
+      z-index: 5;
+    }
+    .content{
+      padding:18px;
+    } 
+    mat-sidenav-container{
+      height: calc(100vh - 64px);
+    }
+    
+    
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+mat-card {
+  width: 400px;
+  padding: 20px;
+  text-align: center;
+}
+
+.social-buttons {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+} */
+
+.app-toolbar {
+  height: 80px;              /* 🔥 Toolbar mota */
+  padding: 0 24px;
+  background-color: #ffffff;
+  color: #333;
+}
+
+/* Left section */
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Logo */
+.app-logo {
+  height: 42px;              /* 🔥 Logo size */
+  width: auto;
+}
+
+/* App name text */
+.app-name {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+}
+
+.login-card {
+  width: 396px;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+
+  .social-btn {
+    width: 112px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+.linkedin { border-color: #0A66C2; }
+.google { border-color: #0A66C2; }
+.facebook { border-color: #0A66C2; }
+
+.divider {
+  margin: 15px 0;
+  font-weight: 500;
+  color: #666;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.signin-btn {
+  width: 33%;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.footer-text, .footer-link {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.footer-text a,
+.footer-link a {
+  color: #3f51b5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-link {
+  margin-top: 5px;
+}
